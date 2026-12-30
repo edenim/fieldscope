@@ -1,0 +1,9 @@
+{
+  "feat_window": "2026-07-01 ~ 2026-07-07",
+  "target_window": "2026-07-08 ~ 2026-07-14",
+  "n_drives_eval": 355821,
+  "n_failures_eval": 99,
+  "roc_auc": 0.8986,
+  "pr_auc": 0.0381,
+  "latest_active_drives": 358005
+}
