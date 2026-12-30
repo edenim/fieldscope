@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-import duckdb
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -28,31 +27,8 @@ def load_artifacts():
 
 @st.cache_data
 def load_overview_from_db():
-    con = duckdb.connect(str(DB_PATH), read_only=True)
-    daily_df = con.execute("""
-        SELECT
-            log_date,
-            COUNT(*) AS active_drives,
-            SUM(failure) AS failures,
-            ROUND(SUM(failure) * 100.0 / COUNT(*), 5) AS daily_fail_pct
-        FROM drive_logs
-        GROUP BY log_date
-        ORDER BY log_date;
-    """).df()
-
-    afr_df = con.execute("""
-        SELECT
-            model,
-            COUNT(DISTINCT serial_number) AS unique_drives,
-            SUM(failure) AS failures,
-            ROUND((SUM(failure) * 1.0 / COUNT(*)) * 365 * 100, 2) AS afr_pct
-        FROM drive_logs
-        GROUP BY model
-        HAVING COUNT(DISTINCT serial_number) >= 1000 AND SUM(failure) > 0
-        ORDER BY afr_pct DESC
-        LIMIT 12;
-    """).df()
-    con.close()
+    daily_df = pd.read_parquet(PROC_DIR / "daily_overview.parquet")
+    afr_df = pd.read_parquet(PROC_DIR / "afr_top12.parquet")
     return daily_df, afr_df
 
 
