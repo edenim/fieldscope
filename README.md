@@ -1,6 +1,6 @@
 # FieldScope — Automated Field Failure Scoping & Root Cause Analysis
 
-[![Live Dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fieldscope-ebehnfckctj7liyhzjesj6.streamlit.app)
+[![Live Dashboard](https://fieldscope-ebehnfkcktj7liyhzjesj6.streamlit.app/)
 
 An end-to-end reliability analytics pipeline and interactive dashboard inspired by enterprise hyperscale storage quality operations. Built on **~4.98M rows of real-world Backblaze Drive Stats telemetry** (358,790 drives, 215 actual field failures), **FieldScope** replaces slow manual queries and high-overkill rule-based screening with **sub-10ms DuckDB scoping** and **leakage-free 7-day failure prediction**.
 
